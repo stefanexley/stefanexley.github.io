@@ -1,9 +1,6 @@
 ---
 title: Rituario – Informativa privacy / Privacy policy
 ------
-title: Rituario – Informativa privacy / Privacy policy
-permalink: /diario/privacy
----
 
 # Rituario – Informativa sulla privacy
 Ultimo aggiornamento: 08/12/2026
