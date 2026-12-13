@@ -1,6 +1,8 @@
 # Estratto Open Food Facts usato da Rituario
 
-File: `rituario_open_food_facts_estratto.json` (UTF-8, JSON compatto). È lo stesso file che l'app contiene come `alimenti_marca.json`.
+File (UTF-8, JSON compatto), identici a quelli contenuti nell'app:
+- `rituario_open_food_facts_estratto.json` = `alimenti_marca.json` (marche);
+- `rituario_alimenti_italiani_off.json` = `alimenti_italiani.json` (30 alimenti italiani generici, valori copiati da un prodotto Open Food Facts indicato in ogni riga).
 
 ## Licenza e attribuzione
 - **Banca dati**: Open Database License (ODbL) 1.0 — https://opendatacommons.org/licenses/odbl/1-0/
@@ -10,9 +12,9 @@ File: `rituario_open_food_facts_estratto.json` (UTF-8, JSON compatto). È lo ste
 - I dati sono inseriti da volontari e possono contenere errori: vanno confrontati con l'etichetta.
 
 ## Contenuto
-- Prodotti venduti in Italia con marchio o insegna Lidl (compresi i marchi propri Lidl) ed Esselunga.
-- Scaricati con l'API v2 di ricerca di Open Food Facts il 2026-12-10/11 (data nell'intestazione del file: `data`).
-- 2802 voci, valori per 100 g (o 100 ml se così in etichetta).
+- Versione 3 (app 0.11.0): 11621 voci, valori per 100 g (o 100 ml se così in etichetta).
+- 2802 prodotti con marchio o insegna Lidl (compresi i marchi propri Lidl) ed Esselunga, scaricati con l'API v2 il 2026-12-10/11.
+- 8819 prodotti venduti in Italia di tutte le marche: dall'export completo di Open Food Facts del 2026-12-13, i 9000 più scansionati (scansioni uniche) con tabella completa, dopo la pulizia, con i doppi riuniti.
 
 ## Formato
 In testa: `versione`, `fonte`, `licenza`, `attribuzione`, `data`, `per`, `campi`, `legenda`. Le righe sono in `alimenti`, una per prodotto:
@@ -38,5 +40,8 @@ In testa: `versione`, `fonte`, `licenza`, `attribuzione`, `data`, `per`, `campi`
 Con gli script del repository dell'app:
 1. `tools/alimenti/off_scarica.py`: scarica le pagine dell'API (una richiesta ogni 8 s, nessun dato personale).
 2. `tools/alimenti/off_costruisci.py`: tiene solo i prodotti con nome italiano e tabella completa (kcal, grassi, carboidrati, proteine, sale), controlla la coerenza delle kcal, normalizza marche e nomi, riunisce i doppi.
+
+3. `tools/alimenti/off_italia_scarica.py` e `off_italia_costruisci.py` (versione 3): leggono in streaming l'export CSV completo, tengono i prodotti venduti in Italia con tabella completa, applicano la stessa pulizia più un controllo della lingua del nome, ordinano per scansioni e tengono i primi 9000.
+4. `tools/alimenti/italiani_costruisci.py`: per 30 alimenti italiani assenti in Ciqual copia i valori di un prodotto scelto (kcal più vicine alla mediana dei prodotti con lo stesso nome semplice).
 
 Descrizione completa: `docs/alimenti/formato_dati.md`.
